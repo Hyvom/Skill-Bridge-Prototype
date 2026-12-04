@@ -1,6 +1,46 @@
 @import "tailwindcss";
 
 @theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Caveat", cursive;
+
+  --color-ink: #060612;
+  --color-body: #69686e;
+  --color-snow: #faf9f8;
+  --color-ivory: #f4f2f0;
+  --color-pearl: #eeecea;
+  --color-linen: #e7e2dd;
+  --color-accent: #fdb306;
+  --color-accent-dark: #c48b04;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-snow font-sans text-body antialiased; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-[1060px] px-[30px]; }
+
+  .h1 { @apply text-[42px] font-medium leading-[1.1] tracking-[-0.03em] text-ink md:text-[56px] lg:text-[70px]; }
+  .h2 { @apply text-[32px] font-medium leading-[1.2] tracking-[-0.03em] text-ink md:text-[42px] lg:text-[52px]; }
+  .h3 { @apply text-[26px] font-medium leading-[1.2] tracking-[-0.03em] text-ink md:text-[34px] lg:text-[42px]; }
+  .h5 { @apply text-[22px] font-medium leading-[1.2] tracking-[-0.03em] text-ink; }
+  .lead { @apply text-[18px] font-medium leading-[1.4] text-body; }
+  .pre-title { @apply text-[12px] font-semibold uppercase leading-none tracking-[0.15em] text-ink; }
+
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-[15px] font-medium transition active:translate-y-[2px]; }
+  .btn-accent { @apply bg-accent text-ink shadow-[0_3px_0_0_#c48b04] active:shadow-none; }
+  .btn-dark { @apply bg-ink text-white shadow-[0_3px_0_0_#4a4a4a] active:shadow-none; }
+
+  .card { @apply rounded-2xl border border-ink/10 bg-white; }
+  .panel { @apply rounded-2xl border border-ink/10 bg-ivory p-2.5; }
+  .chip { @apply rounded-md border border-ink/10 bg-white px-2.5 py-1 text-[12px] font-medium text-ink; }
+
+  .bg-accent-gradient { background: linear-gradient(135deg, #fdb306 0%, #fcc749 100%); }
+}
+
+@theme {
   /* Colors (prefixed to avoid clashing with Tailwind's built-in palettes) */
   --color-sb-navy: #13222f;
   --color-sb-yellow: #e2e05f;
@@ -72,4 +112,63 @@
 }
 @keyframes shine {
   to { left: 140%; }
+}
+
+/* ================= ANIMATIONS & POLISH ================= */
+::selection { background: #fdb306; color: #060612; }
+
+/* scroll reveal (used by the `reveal` directive) */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* section label with chevrons:  › PROCESS ‹ */
+.section-label { display: inline-flex; align-items: center; gap: 0.6rem; }
+.section-label::before { content: '›'; color: rgb(6 6 18 / 0.3); }
+.section-label::after { content: '‹'; color: rgb(6 6 18 / 0.3); }
+
+/* hover lift for cards */
+.card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(6, 6, 18, 0.08); }
+
+/* marquee rows */
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee { display: flex; width: max-content; animation: marquee 70s linear infinite; }
+.marquee-reverse { animation-direction: reverse; animation-duration: 80s; }
+
+/* hero rings + floating bubble */
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spin-slow 80s linear infinite; }
+.spin-slow-reverse { animation: spin-slow 100s linear infinite reverse; }
+@keyframes float-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.float-y { animation: float-y 6s ease-in-out infinite; }
+
+/* discover bubble */
+.bubble {
+  background: radial-gradient(circle at 50% 25%, #ffffff 0%, #f7f6f5 65%, #efedeb 100%);
+  box-shadow:
+    0 0 0 10px rgba(255, 255, 255, 0.55),
+    0 0 0 11px rgba(6, 6, 18, 0.06),
+    0 40px 90px rgba(6, 6, 18, 0.14),
+    inset 0 -20px 40px rgba(6, 6, 18, 0.04);
+}
+.fade-left { background: linear-gradient(to right, #f4f2f0, rgba(244, 242, 240, 0)); }
+.fade-right { background: linear-gradient(to left, #f4f2f0, rgba(244, 242, 240, 0)); }
+.fade-bottom { background: linear-gradient(to top, #faf9f8, rgba(250, 249, 248, 0)); }
+
+/* animated progress rings */
+.ring-progress { stroke-dasharray: 125.66; stroke-dashoffset: 125.66; transition: stroke-dashoffset 1.4s ease 0.3s; }
+.is-visible .ring-progress { stroke-dashoffset: 0; }
+
+/* keep the sticky process section inside short screens */
+@media (max-height: 760px) { .process-scale { zoom: 0.88; } }
+@media (max-height: 660px) { .process-scale { zoom: 0.78; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .marquee, .spin-slow, .spin-slow-reverse, .float-y { animation: none; }
 }

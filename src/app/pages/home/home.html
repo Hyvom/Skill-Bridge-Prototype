@@ -1,0 +1,368 @@
+<!-- ============ HERO ============ -->
+<section class="relative overflow-hidden pb-[60px] pt-[140px] md:pb-[100px] md:pt-[180px] lg:pb-[120px] lg:pt-[220px]">
+  <div aria-hidden="true" class="pointer-events-none absolute left-[calc(50%-260px)] top-[90px] h-[520px] w-[520px] rounded-full bg-accent/15 blur-3xl"></div>
+
+  <!-- rotating rings -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 hidden lg:block">
+    @for (size of rings; track size; let i = $index) {
+      <span class="absolute rounded-full border border-ink/10" [class]="i % 2 ? 'spin-slow-reverse' : 'spin-slow'"
+            [style.width.px]="size" [style.height.px]="size"
+            [style.top]="'calc(50% - ' + size / 2 + 'px)'" [style.left.px]="-size / 2">
+        <i class="absolute left-[calc(50%-6px)] top-[-6px] h-3 w-3 rounded-full" [class]="i === 1 ? 'bg-accent' : 'bg-ink/20'"></i>
+        <i class="absolute bottom-[-4px] left-[calc(50%-4px)] h-2 w-2 rounded-full bg-ink/10"></i>
+      </span>
+      <span class="absolute rounded-full border border-ink/10" [class]="i % 2 ? 'spin-slow' : 'spin-slow-reverse'"
+            [style.width.px]="size" [style.height.px]="size"
+            [style.top]="'calc(50% - ' + size / 2 + 'px)'" [style.right.px]="-size / 2">
+        <i class="absolute left-[calc(50%-6px)] top-[-6px] h-3 w-3 rounded-full" [class]="i === 0 ? 'bg-accent' : 'bg-ink/20'"></i>
+        <i class="absolute bottom-[-4px] left-[calc(50%-4px)] h-2 w-2 rounded-full bg-ink/10"></i>
+      </span>
+    }
+  </div>
+
+  <div class="container-x relative z-10 text-center">
+    <span reveal class="pre-title inline-block rounded-lg border border-ink/10 bg-white px-3 py-2">
+      The bridge between talent &amp; opportunity
+    </span>
+    <h1 reveal [revealDelay]="100" class="h1 mx-auto mt-6 max-w-[820px] text-balance">
+      Your projects deserve <span class="text-accent">a future.</span>
+    </h1>
+    <p reveal [revealDelay]="200" class="lead mx-auto mt-5 max-w-[620px]">
+      Discover student-created projects, connect with talented creators, and bring innovative ideas to life.
+    </p>
+    <div reveal [revealDelay]="300" class="mt-8 flex flex-wrap items-center justify-center gap-3">
+      <a routerLink="/register" class="btn btn-accent">Explore Projects</a>
+      <a routerLink="/services" class="btn btn-dark">View services</a>
+    </div>
+    <p reveal [revealDelay]="400" class="mt-8 font-hand text-[22px] text-ink">A space where student creativity meets real-world needs.</p>
+
+    <div reveal [revealDelay]="500" class="mx-auto mt-16 flex max-w-[640px] items-center gap-4">
+      <span class="flex-1 border-t border-dashed border-ink/20"></span>
+      <span class="pre-title text-center text-ink/50">Built for the next generation of innovators</span>
+      <span class="flex-1 border-t border-dashed border-ink/20"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DISCOVER: moving project rows behind a bubble ============ -->
+<ng-template #tile let-src="src" let-n="n">
+  <figure class="relative h-[220px] w-[290px] shrink-0 overflow-hidden rounded-2xl border border-ink/10 bg-white shadow-[0_12px_30px_rgba(6,6,18,0.08)] md:h-[320px] md:w-[420px]">
+    <!-- placeholder (hidden once your image exists) -->
+    <div class="absolute inset-0 flex flex-col">
+      <div class="flex items-center gap-1.5 border-b border-ink/10 px-4 py-3">
+        <span class="h-2 w-2 rounded-full bg-ink/15"></span>
+        <span class="h-2 w-2 rounded-full bg-ink/15"></span>
+        <span class="h-2 w-2 rounded-full bg-ink/15"></span>
+      </div>
+      <div class="flex flex-1 flex-col justify-center gap-3 p-6">
+        <span class="h-4 w-2/3 rounded bg-pearl"></span>
+        <span class="h-3 w-1/2 rounded bg-pearl"></span>
+        <span class="h-24 rounded-lg bg-ivory"></span>
+      </div>
+      <span class="chip absolute bottom-3 right-3">Project {{ n }}</span>
+    </div>
+    <img [src]="src" [alt]="'Student project ' + n" loading="lazy" draggable="false"
+         class="absolute inset-0 h-full w-full object-cover" (error)="onImgError($event)" />
+  </figure>
+</ng-template>
+
+<section class="relative h-[520px] overflow-hidden border-y border-ink/10 bg-ivory md:h-[680px]">
+  <div class="absolute inset-x-0 top-4 md:top-6" aria-hidden="true">
+    <div class="marquee">
+      @for (c of [0, 1]; track c) {
+        <div class="flex shrink-0 gap-5 pr-5">
+          @for (p of rowTop; track p.n) {
+            <ng-container [ngTemplateOutlet]="tile" [ngTemplateOutletContext]="{ src: p.src, n: p.n }" />
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="absolute inset-x-0 bottom-4 md:bottom-6" aria-hidden="true">
+    <div class="marquee marquee-reverse">
+      @for (c of [0, 1]; track c) {
+        <div class="flex shrink-0 gap-5 pr-5">
+          @for (p of rowBottom; track p.n) {
+            <ng-container [ngTemplateOutlet]="tile" [ngTemplateOutletContext]="{ src: p.src, n: p.n }" />
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="fade-left pointer-events-none absolute inset-y-0 left-0 z-[5] w-20 md:w-48"></div>
+  <div class="fade-right pointer-events-none absolute inset-y-0 right-0 z-[5] w-20 md:w-48"></div>
+
+  <!-- bubble -->
+  <div class="bubble float-y absolute inset-0 z-10 m-auto flex h-[300px] w-[300px] flex-col items-center justify-center rounded-full px-8 text-center md:h-[380px] md:w-[380px]">
+    <div class="relative h-12 w-12 overflow-hidden rounded-xl border border-ink/10 bg-white shadow-sm">
+      <svg viewBox="0 0 24 24" class="absolute inset-0 m-auto h-7 w-7 text-ink" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M3 17c3-7 15-7 18 0M3 17h18M8 17v-4M12 17v-5M16 17v-4" />
+      </svg>
+      <img src="/images/logo.svg" alt="SkillBridge" class="absolute inset-0 h-full w-full bg-white object-contain p-1"
+           (error)="onImgError($event)" />
+    </div>
+    <h2 class="mt-5 text-[24px] font-medium leading-[1.2] tracking-[-0.03em] text-ink md:text-[30px]">{{ galleryTitle }}</h2>
+    <a routerLink="/register" class="btn btn-accent mt-5">Explore all Projects</a>
+  </div>
+</section>
+
+<!-- ============ COMPARE ============ -->
+<section class="pt-[80px] md:pt-[120px]">
+  <div class="container-x">
+    <div class="mx-auto max-w-[700px] text-center">
+      <h2 reveal class="h3 text-balance">Great student projects often go unnoticed. We believe they deserve <span class="text-accent">more.</span></h2>
+      <p reveal [revealDelay]="120" class="lead mt-5">So we make it simple to discover, connect and turn student ideas into real-world opportunities.</p>
+    </div>
+    <div class="mt-12 grid gap-5 md:grid-cols-2">
+      <div reveal class="card p-8">
+        <p class="pre-title text-ink/50">Traditional approach</p>
+        <ul class="mt-6 space-y-4">
+          @for (b of before; track b; let i = $index) {
+            <li reveal [revealDelay]="150 + i * 90" class="flex gap-3 text-[16px] text-body"><span class="text-ink/30">✕</span>{{ b }}</li>
+          }
+        </ul>
+      </div>
+      <div reveal [revealDelay]="120" class="rounded-2xl bg-accent p-8">
+        <p class="pre-title">With SkillBridge</p>
+        <ul class="mt-6 space-y-4">
+          @for (a of after; track a; let i = $index) {
+            <li reveal [revealDelay]="250 + i * 90" class="flex gap-3 text-[16px] font-medium text-ink"><span>✓</span>{{ a }}</li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT / PLATFORM OVERVIEW ============ -->
+<section class="pt-[80px] md:pt-[120px]">
+  <div class="container-x">
+    <div class="mx-auto max-w-[700px] text-center">
+      <span reveal class="pre-title section-label">Platform overview</span>
+      <h2 reveal [revealDelay]="100" class="h2 mt-4">Projects worth discovering.</h2>
+      <p reveal [revealDelay]="200" class="lead mt-4">Explore innovative projects created by talented students and discover their potential.</p>
+    </div>
+
+    <div reveal class="panel mt-12">
+      <div class="grid gap-2.5 lg:grid-cols-3">
+        <div class="bg-accent-gradient flex flex-col justify-between rounded-2xl p-8 lg:row-span-2">
+          <div>
+            <h3 class="h3">Have a project to share?</h3>
+            <p class="mt-4 text-[17px] font-medium leading-[1.4] text-ink/70">Give your academic work the visibility it deserves.</p>
+          </div>
+          <a routerLink="/register" class="btn btn-dark mt-10 self-start">Publish your project</a>
+        </div>
+
+        <div reveal [revealDelay]="150" class="card card-hover p-8 lg:col-span-2">
+          <h3 class="h5">Discover the SkillBridge advantage</h3>
+          <p class="mt-2 text-[15px] text-body">A platform designed to make project discovery and collaboration easier.</p>
+          <div class="mt-6 grid grid-cols-3 gap-4 text-center">
+            @for (s of ['Project visibility', 'Direct access', 'Easy discovery']; track s) {
+              <div class="flex flex-col items-center gap-3">
+                <svg viewBox="0 0 48 48" class="h-14 w-14 -rotate-90">
+                  <circle cx="24" cy="24" r="20" fill="none" stroke-width="5" class="stroke-accent/15" />
+                  <circle cx="24" cy="24" r="20" fill="none" stroke-width="5" stroke-linecap="round" class="ring-progress stroke-accent" />
+                </svg>
+                <span class="text-[14px] font-medium text-ink">{{ s }}</span>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div reveal [revealDelay]="250" class="card card-hover p-8 lg:col-span-2">
+          <p class="pre-title text-ink/50">Recently published</p>
+          <h3 class="h5 mt-3">Discover what students are building.</h3>
+          <p class="mt-2 text-[15px] text-body">Explore projects across disciplines.</p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            @for (t of topics; track t; let i = $index) {
+              <span reveal [revealDelay]="300 + i * 50" class="chip">{{ t }}</span>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="service" class="pt-[80px] md:pt-[120px]">
+  <div class="container-x grid gap-12 lg:grid-cols-[1fr_1.4fr]">
+    <div class="lg:sticky lg:top-32 lg:self-start">
+      <span class="pre-title section-label">What we do</span>
+      <h2 class="h2 mt-4">Services built to drive <span class="text-accent">impact</span></h2>
+      <a routerLink="/register" class="btn btn-accent mt-8">Get started</a>
+      <p class="mt-6 font-hand text-[22px] text-ink">Let's get started</p>
+    </div>
+
+    <div class="space-y-5">
+      @for (s of services; track s.n; let i = $index) {
+        <article reveal [revealDelay]="i * 100" class="card card-hover p-8">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="h5">{{ s.title }}</h3>
+            <span class="rounded-lg bg-linen px-2.5 py-1 text-[12px] font-semibold text-ink">{{ s.n }}</span>
+          </div>
+          <p class="mt-3 text-[16px] leading-[1.5] text-body">{{ s.text }}</p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            @for (t of s.tags; track t) { <span class="chip">{{ t }}</span> }
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS: page stays still, the wheel turns ============ -->
+<section #process class="relative mt-[40px]" [style.height]="processHeight">
+  <div class="process-scale sticky top-0 flex h-screen flex-col items-center justify-center overflow-hidden pt-[84px]">
+    <div class="container-x text-center">
+      <span class="pre-title section-label">Process</span>
+      <h2 class="mt-4 text-[34px] font-medium leading-[1.15] tracking-[-0.03em] text-ink md:text-[42px] lg:text-[48px]">
+        Where student talent <span class="text-accent">meets</span> business needs.
+      </h2>
+    </div>
+
+    <div class="relative mt-6 h-[380px] w-full max-w-[1200px] overflow-hidden [--R:250px] md:h-[390px] md:[--R:380px] lg:h-[400px] lg:[--R:520px]">
+      <!-- disc + tint layers -->
+      <div class="absolute left-[calc(50%-var(--R))] top-[60px] h-[calc(var(--R)*2)] w-[calc(var(--R)*2)] rounded-full border-[8px] border-[#e8e6e4] bg-white/40">
+        @for (s of steps; track s.title; let i = $index) {
+          <div class="absolute inset-0 rounded-full transition-opacity duration-700"
+               [style.opacity]="active() === i ? 1 : 0"
+               [style.background]="'linear-gradient(180deg, ' + s.tint + ' 0%, rgba(255,255,255,0) 72%)'"></div>
+        }
+      </div>
+
+      <!-- step content -->
+      <div class="absolute left-1/2 top-[155px] grid w-[min(88vw,380px)] -translate-x-1/2">
+        @for (s of steps; track s.title; let i = $index) {
+          <div class="col-start-1 row-start-1 text-center transition-all duration-500"
+               [class]="active() === i ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'">
+            <h3 class="text-[24px] font-medium tracking-[-0.03em] text-ink md:text-[28px]">{{ s.title }}</h3>
+            <p class="mx-auto mt-3 max-w-[300px] text-[16px] leading-[1.4] text-body">{{ s.text }}</p>
+            <div class="mt-5 hidden border-y border-dashed border-ink/20 py-3 sm:block">
+              <span class="pre-title text-ink/60">{{ s.tags.join(' • ') }}</span>
+            </div>
+            <a routerLink="/register" class="btn btn-accent mt-5" [attr.tabindex]="active() === i ? 0 : -1">{{ s.cta }}</a>
+          </div>
+        }
+      </div>
+
+      <!-- rotating wheel with the step badges -->
+      <div class="pointer-events-none absolute left-[calc(50%-var(--R))] top-[60px] h-[calc(var(--R)*2)] w-[calc(var(--R)*2)] transition-transform duration-200 ease-out"
+           [style.transform]="'rotate(' + wheelDeg() + 'deg)'">
+        @for (s of steps; track s.title; let i = $index) {
+          <div class="absolute left-1/2 top-1/2 h-0 w-0" [style.transform]="'rotate(' + i * stepAngle + 'deg)'">
+            <div class="absolute left-0 top-0" style="transform: translate(-50%, calc(-50% - var(--R) + 4px))">
+              <span class="pre-title absolute -top-6 left-1/2 -translate-x-1/2 text-ink/60" [style.opacity]="labelOpacity(i)">Step</span>
+              <div class="grid place-items-center rounded-xl border text-[15px] font-semibold transition-all duration-300"
+                   [class]="active() === i
+                     ? 'h-11 w-11 border-accent-dark bg-accent text-white shadow-[0_3px_0_0_#c48b04]'
+                     : 'h-9 w-9 border-ink/10 bg-white text-ink/60 shadow-sm'">0{{ i + 1 }}</div>
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="fade-bottom pointer-events-none absolute inset-x-0 bottom-0 h-20"></div>
+    </div>
+
+    <!-- counter + dots -->
+    <div class="mt-3 flex flex-col items-center gap-3">
+      <p class="text-[13px] font-medium tracking-[0.15em] text-ink/60">0{{ active() + 1 }}/0{{ steps.length }}</p>
+      <div class="flex items-center gap-2">
+        @for (s of steps; track s.title; let i = $index) {
+          <button type="button" (click)="goTo(i)" [attr.aria-label]="'Go to step ' + (i + 1)"
+                  class="h-2 rounded-full transition-all duration-300"
+                  [class]="active() === i ? 'w-6 bg-accent' : 'w-2 bg-ink/15 hover:bg-ink/30'"></button>
+        }
+      </div>
+      <p class="text-[12px] text-ink/40 transition-opacity duration-300" [style.opacity]="progress() < 0.3 ? 1 : 0">Scroll to explore the steps</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="pt-[40px] md:pt-[80px]">
+  <div class="container-x">
+    <div class="mx-auto max-w-[700px] text-center">
+      <span reveal class="pre-title section-label">Pricing</span>
+      <h2 reveal [revealDelay]="100" class="h2 mt-4">Plan that fits</h2>
+    </div>
+    <div class="mx-auto mt-12 grid max-w-[860px] gap-5 md:grid-cols-2">
+      <div reveal class="card card-hover flex flex-col p-8">
+        <p class="pre-title text-ink/50">For students</p>
+        <p class="mt-4 text-[36px] font-medium tracking-[-0.03em] text-ink">Free <span class="text-[16px] text-body">/ 3 projects</span></p>
+        <p class="mt-2 text-[15px] text-body">Get started and showcase your talent.</p>
+        <ul class="mt-6 flex-1 space-y-3 text-[15px] text-ink">
+          @for (f of studentFeatures; track f) { <li class="flex gap-3"><span class="text-accent-dark">✓</span>{{ f }}</li> }
+        </ul>
+        <a routerLink="/register" class="btn btn-dark mt-8">Join as a Student</a>
+      </div>
+
+      <div reveal [revealDelay]="150" class="card-hover flex flex-col rounded-2xl bg-accent p-8">
+        <p class="pre-title">For businesses</p>
+        <p class="mt-4 text-[36px] font-medium tracking-[-0.03em] text-ink">200 <span class="text-[16px] text-ink/70">/ month</span></p>
+        <p class="mt-2 text-[15px] text-ink/70">For businesses looking for innovative ideas and talented creators.</p>
+        <ul class="mt-6 flex-1 space-y-3 text-[15px] font-medium text-ink">
+          @for (f of businessFeatures; track f) { <li class="flex gap-3"><span>✓</span>{{ f }}</li> }
+        </ul>
+        <a routerLink="/register" class="btn btn-dark mt-8">Join as a Business</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="pt-[80px] md:pt-[120px]">
+  <div class="container-x">
+    <div class="mx-auto max-w-[700px] text-center">
+      <span reveal class="pre-title section-label">Testimonials</span>
+      <h2 reveal [revealDelay]="100" class="h2 mt-4">What our community says</h2>
+    </div>
+    <div reveal class="panel mt-12">
+      <div class="grid gap-2.5 md:grid-cols-2">
+        @for (t of testimonials; track t.name; let i = $index) {
+          <figure reveal [revealDelay]="150 + i * 120" class="card card-hover flex flex-col justify-between p-8">
+            <blockquote class="text-[17px] leading-[1.5] text-ink">{{ t.quote }}</blockquote>
+            <figcaption class="mt-6 flex items-center gap-3">
+              <span class="grid h-10 w-10 place-items-center rounded-full bg-linen text-[13px] font-semibold text-ink">{{ initials(t.name) }}</span>
+              <span>
+                <span class="block text-[15px] font-medium text-ink">{{ t.name }}</span>
+                <span class="block text-[13px] text-body">{{ t.role }}</span>
+              </span>
+            </figcaption>
+          </figure>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="pt-[80px] md:pt-[120px]">
+  <div class="container-x max-w-[820px]">
+    <div class="text-center">
+      <span reveal class="pre-title section-label">Got questions</span>
+      <h2 reveal [revealDelay]="100" class="h2 mt-4">We've got <span class="text-accent">answers</span></h2>
+    </div>
+    <div class="mt-12 space-y-3">
+      @for (f of faqs; track f.q; let i = $index) {
+        <div reveal [revealDelay]="i * 80" class="card">
+          <button type="button" (click)="toggleFaq(i)" [attr.aria-expanded]="openFaq() === i"
+                  class="flex w-full items-center justify-between gap-4 p-6 text-left">
+            <span class="text-[18px] font-medium tracking-[-0.02em] text-ink">{{ i + 1 }}. {{ f.q }}</span>
+            <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-ivory text-ink transition-transform duration-300"
+                  [class]="openFaq() === i ? 'rotate-45' : ''">+</span>
+          </button>
+          <div class="grid transition-[grid-template-rows] duration-300 ease-out"
+               [class]="openFaq() === i ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'">
+            <div class="overflow-hidden">
+              <p class="px-6 pb-6 text-[16px] leading-[1.5] text-body">{{ f.a }}</p>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
