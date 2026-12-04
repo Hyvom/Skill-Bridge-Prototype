@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors (prefixed to avoid clashing with Tailwind's built-in palettes) */
+  --color-sb-navy: #13222f;
+  --color-sb-yellow: #e2e05f;
+  --color-sb-yellow-dark: #b5af36;
+  --color-sb-olive: #c3bc4f;
+  --color-sb-olive-dark: #aba53a;
+  --color-sb-cream: #f8f7de;
+  --color-sb-card: #fafaff;
+  --color-sb-muted: #8b9099;
+  --color-sb-line: #d8dbe1;
+
+  /* Fonts */
+  --font-nunito: 'Nunito', sans-serif;
+  --font-oswald: 'Oswald', sans-serif;
+
+  /* Animations */
+  --animate-drift: drift 30s ease-in-out infinite alternate;
+  --animate-float: float 14s ease-in-out infinite;
+  --animate-float-reverse: float 18s ease-in-out infinite reverse;
+  --animate-slide-down: slide-down 0.7s ease both;
+  --animate-back-in: fade-up 0.6s ease 0.1s both;
+  --animate-card-in: card-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both;
+  --animate-slideshow: slideshow 20s linear infinite;
+  --animate-dot: dot 20s linear infinite;
+  --animate-shine: shine 0.8s ease;
+}
+
+/* Staggered entrance for form elements; set the order with style="--i:N" */
+@utility reveal {
+  animation: fade-up 0.6s ease both;
+  animation-delay: calc(0.45s + var(--i, 0) * 0.07s);
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes slideshow {
+  0%   { opacity: 0; transform: scale(1); }
+  5%   { opacity: 1; }
+  25%  { opacity: 1; }
+  30%  { opacity: 0; transform: scale(1.12); }
+  100% { opacity: 0; transform: scale(1.12); }
+}
+@keyframes dot {
+  0%        { width: 8px;  background: rgba(255, 255, 255, 0.45); }
+  3%, 25%   { width: 28px; background: var(--color-sb-yellow); }
+  28%, 100% { width: 8px;  background: rgba(255, 255, 255, 0.45); }
+}
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(50px) scale(0.95); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-24px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes float {
+  0%, 100% { transform: translate(0, 0); }
+  50%      { transform: translate(40px, 30px); }
+}
+@keyframes drift {
+  from { transform: scale(1.05); }
+  to   { transform: scale(1.18) translate(-1.5%, -1.5%); }
+}
+@keyframes shine {
+  to { left: 140%; }
+}
