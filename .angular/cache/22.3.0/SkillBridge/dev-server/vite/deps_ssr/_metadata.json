@@ -1,55 +1,61 @@
 {
-  "hash": "f5c8248c",
-  "configHash": "b668c479",
-  "lockfileHash": "df4b2331",
-  "browserHash": "9e7a94fc",
+  "hash": "b3cc6d8c",
+  "configHash": "5669a29e",
+  "lockfileHash": "d1321439",
+  "browserHash": "8e61f552",
   "optimized": {
     "@angular/common": {
       "src": "../../../../../../../node_modules/@angular/common/fesm2022/common.mjs",
       "file": "@angular_common.js",
-      "fileHash": "b3ffde30",
+      "fileHash": "bee1c0d0",
       "needsInterop": false
     },
     "@angular/core": {
       "src": "../../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
       "file": "@angular_core.js",
-      "fileHash": "f06b5ca1",
+      "fileHash": "1e1a0fa1",
+      "needsInterop": false
+    },
+    "@angular/forms": {
+      "src": "../../../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
+      "file": "@angular_forms.js",
+      "fileHash": "cd666753",
       "needsInterop": false
     },
     "@angular/platform-browser": {
       "src": "../../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
       "file": "@angular_platform-browser.js",
-      "fileHash": "fa529f08",
+      "fileHash": "a9ce80a6",
       "needsInterop": false
     },
     "@angular/platform-server/init": {
       "src": "../../../../../../../node_modules/@angular/platform-server/fesm2022/init.mjs",
       "file": "@angular_platform-server_init.js",
-      "fileHash": "1c12989b",
+      "fileHash": "0278c70b",
       "needsInterop": false
     },
     "@angular/router": {
       "src": "../../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
       "file": "@angular_router.js",
-      "fileHash": "34afe502",
+      "fileHash": "4f7fb4b4",
       "needsInterop": false
     },
     "@angular/ssr": {
       "src": "../../../../../../../node_modules/@angular/ssr/fesm2022/ssr.mjs",
       "file": "@angular_ssr.js",
-      "fileHash": "9167ede9",
+      "fileHash": "210879e6",
       "needsInterop": false
     },
     "@angular/ssr/node": {
       "src": "../../../../../../../node_modules/@angular/ssr/fesm2022/node.mjs",
       "file": "@angular_ssr_node.js",
-      "fileHash": "dbf6fe14",
+      "fileHash": "288ed5f0",
       "needsInterop": false
     },
     "express": {
       "src": "../../../../../../../node_modules/express/index.js",
       "file": "express.js",
-      "fileHash": "c65ffe9c",
+      "fileHash": "314ff9d8",
       "needsInterop": true
     }
   },

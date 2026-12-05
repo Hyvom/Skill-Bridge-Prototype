@@ -5,6 +5,7 @@ import { Footer } from '../footer/footer';
 
 @Component({
   selector: 'app-public-layout',
+  standalone: true,
   imports: [RouterOutlet, Navbar, Footer],
   templateUrl: './public-layout.html',
 })
