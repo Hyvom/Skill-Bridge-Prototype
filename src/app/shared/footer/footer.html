@@ -1,0 +1,58 @@
+<!-- CTA block -->
+<section class="pt-[80px] md:pt-[120px]">
+  <div class="container-x">
+    <div class="bg-accent-gradient rounded-2xl p-8 text-center md:p-14">
+      <p class="pre-title">Your next opportunity</p>
+      <h2 class="h2 mx-auto mt-4 max-w-[640px]">Let's collaborate!</h2>
+      <p class="mx-auto mt-4 max-w-[520px] text-[18px] font-medium leading-[1.4] text-ink/70">
+        Connect student talent with real business opportunities.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-5">
+        <a routerLink="/register" class="btn btn-dark">Join SkillBridge</a>
+        <a routerLink="/services" class="text-[15px] font-medium text-ink underline underline-offset-4">Explore SkillBridge</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="mt-[80px] rounded-t-3xl bg-ink text-white">
+  <div class="container-x grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1.2fr_1fr]">
+    <div>
+      <p class="text-[24px] font-medium tracking-[-0.03em]">SkillBridge</p>
+      <p class="mt-3 max-w-[300px] text-[15px] leading-[1.5] text-white/60">
+        Bridging student talent and business opportunities through innovation and collaboration.
+      </p>
+    </div>
+    <div>
+      <p class="pre-title !text-white/50">Quick links</p>
+      <ul class="mt-4 space-y-3 text-[15px]">
+        @for (l of links; track l.path) {
+          <li><a [routerLink]="l.path" class="text-white/80 hover:text-white">{{ l.label }}</a></li>
+        }
+      </ul>
+    </div>
+    <div>
+      <p class="pre-title !text-white/50">Get in touch</p>
+      <ul class="mt-4 space-y-3 text-[15px] text-white/80">
+        <li>+216 71 234 567</li>
+        <li>hello&#64;skillbridge.tn</li>
+        <li>15 Avenue Habib Bourguiba, Tunis 1000, Tunisia</li>
+      </ul>
+    </div>
+    <div>
+      <p class="pre-title !text-white/50">Follow us on</p>
+      <ul class="mt-4 space-y-3 text-[15px]">
+        @for (s of socials; track s.label) {
+          <li><a [href]="s.url" target="_blank" rel="noopener" class="text-white/80 hover:text-white">{{ s.label }}</a></li>
+        }
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="container-x flex flex-wrap items-center justify-between gap-2 py-5 text-[13px] text-white/50">
+      <span>© 2026 SkillBridge.tn. All rights reserved.</span>
+      <span>Made for collaboration</span>
+    </div>
+  </div>
+</footer>
