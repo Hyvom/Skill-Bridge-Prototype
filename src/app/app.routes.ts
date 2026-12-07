@@ -14,6 +14,7 @@ import { AdminProjects } from './pages/admin/admin-projects/admin-projects';
 import { AdminTransactions } from './pages/admin/admin-transactions/admin-transactions';
 import { AdminReports } from './pages/admin/admin-reports/admin-reports';
 import { AdminSettings } from './pages/admin/admin-settings/admin-settings';
+<<<<<<< HEAD
 import { StudentDashboardComponent } from './pages/student/student-dashboard/student-dashboard.component';
 import { MyProjectsComponent } from './pages/student/my-projects/my-projects.component';
 import { AddProjectComponent } from './pages/student/add-project/add-project.component';
@@ -23,6 +24,8 @@ import { OrderDetailsComponent } from './pages/student/order-details/order-detai
 import { CalendarComponent } from './pages/student/calendar/calendar.component';
 import { EarningsComponent } from './pages/student/earnings/earnings.component';
 import { SettingsComponent } from './pages/student/settings/settings.component';
+=======
+>>>>>>> c94b9cd9d45329ab4aaf178d30e42451a6185b2b
 
 export const routes: Routes = [
   {
@@ -41,6 +44,7 @@ export const routes: Routes = [
   { path: 'register', component: Register },
   { path: 'login', component: Login },
 
+<<<<<<< HEAD
   // Student Pages
   { path: 'student-dashboard', component: StudentDashboardComponent },
   { path: 'my-projects', component: MyProjectsComponent },
@@ -53,6 +57,8 @@ export const routes: Routes = [
   { path: 'earnings', component: EarningsComponent },
   { path: 'settings', component: SettingsComponent },
 
+=======
+>>>>>>> c94b9cd9d45329ab4aaf178d30e42451a6185b2b
   // Admin dashboard
   {
     path: 'admin',

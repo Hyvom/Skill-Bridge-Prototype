@@ -59,16 +59,27 @@
           Explore projects
           <i class="fa-solid fa-arrow-right ml-2"></i>
         </a>
+<<<<<<< HEAD
 
         <a routerLink="/services"
            class="inline-flex items-center gap-3 rounded-full px-7 py-4 font-semibold text-ink transition hover:text-[#83BCE9]">
           Discover our services
           <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
         </a>
+=======
+<a href="http://localhost:4201/"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="inline-flex items-center gap-3 rounded-full px-7 py-4 font-semibold text-ink transition hover:text-[#83BCE9]">
+  Discover our services
+  <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+</a>
+>>>>>>> c94b9cd9d45329ab4aaf178d30e42451a6185b2b
       </div>
 
       <div reveal [revealDelay]="400"
            class="mx-auto mt-16 flex max-w-[650px] items-center justify-center gap-4 text-left">
+<<<<<<< HEAD
         <span class="grid size-11 shrink-0 place-items-center rounded-full bg-[#F6D879]/50 text-ink">
           <i class="fa-solid fa-lightbulb"></i>
         </span>
@@ -81,6 +92,10 @@
             Built for the next generation of innovators
           </p>
         </div>
+=======
+       
+
+>>>>>>> c94b9cd9d45329ab4aaf178d30e42451a6185b2b
       </div>
 
     </div>
@@ -102,6 +117,7 @@
 </section>
 
 
+<<<<<<< HEAD
 <!-- ============ PROJECT GALLERY ============ -->
 
 <ng-template #tile let-src="src" let-n="n">
@@ -131,16 +147,58 @@
          draggable="false"
          class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
          (error)="onImgError($event)" />
+=======
+
+
+<!-- ============ FLOATING EDITORIAL PROJECT GALLERY ============ -->
+
+<ng-template #tile let-src="src" let-n="n">
+  <figure
+    class="gallery-tile group relative shrink-0 overflow-hidden rounded-[28px] bg-white shadow-lg"
+    [class.tile-large]="n % 4 === 0"
+    [class.tile-small]="n % 4 === 1"
+    [class.tile-wide]="n % 4 === 2"
+    [class.tile-tall]="n % 4 === 3">
+
+    <img
+      [src]="src"
+      [alt]="'Student project ' + n"
+      loading="lazy"
+      draggable="false"
+      class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+      (error)="onImgError($event)" />
+
+    <div class="gallery-number">
+      0{{ n }}
+    </div>
+
+>>>>>>> c94b9cd9d45329ab4aaf178d30e42451a6185b2b
   </figure>
 </ng-template>
 
 
+<<<<<<< HEAD
 <section class="relative h-[520px] overflow-hidden bg-[#F3F4F1] md:h-[680px]">
 
   <div class="absolute inset-x-0 top-4 md:top-6" aria-hidden="true">
     <div class="marquee">
       @for (c of [0, 1]; track c) {
         <div class="flex shrink-0 gap-5 pr-5">
+=======
+<section class="project-gallery relative isolate overflow-hidden">
+
+  <!-- Background -->
+  <div class="gallery-glow gallery-glow-one"></div>
+  <div class="gallery-glow gallery-glow-two"></div>
+
+  <!-- TOP MOVING ROW -->
+  <div class="gallery-row gallery-row-top">
+
+    <div class="gallery-track gallery-track-left">
+
+      @for (c of [0, 1]; track c) {
+        <div class="gallery-group">
+>>>>>>> c94b9cd9d45329ab4aaf178d30e42451a6185b2b
           @for (p of rowTop; track p.n) {
             <ng-container
               [ngTemplateOutlet]="tile"
@@ -148,6 +206,7 @@
           }
         </div>
       }
+<<<<<<< HEAD
     </div>
   </div>
 
@@ -155,6 +214,21 @@
     <div class="marquee marquee-reverse">
       @for (c of [0, 1]; track c) {
         <div class="flex shrink-0 gap-5 pr-5">
+=======
+
+    </div>
+
+  </div>
+
+
+  <!-- BOTTOM MOVING ROW -->
+  <div class="gallery-row gallery-row-bottom">
+
+    <div class="gallery-track gallery-track-right">
+
+      @for (c of [0, 1]; track c) {
+        <div class="gallery-group">
+>>>>>>> c94b9cd9d45329ab4aaf178d30e42451a6185b2b
           @for (p of rowBottom; track p.n) {
             <ng-container
               [ngTemplateOutlet]="tile"
@@ -162,6 +236,7 @@
           }
         </div>
       }
+<<<<<<< HEAD
     </div>
   </div>
 
@@ -190,6 +265,61 @@
 </section>
 
 
+=======
+
+    </div>
+
+  </div>
+
+
+  <!-- Soft edge fades -->
+  <div class="gallery-fade-left"></div>
+  <div class="gallery-fade-right"></div>
+
+
+  <!-- CENTER BUBBLE -->
+  <div class="gallery-center">
+
+    <div class="bubble-decoration"></div>
+
+    <div class="bubble-content">
+
+      <img
+        src="/images/logo.svg"
+        alt="SkillBridge"
+        class="h-12 w-12 rounded-xl bg-white object-contain p-1"
+        (error)="onImgError($event)" />
+
+      <span class="mt-5 text-[10px] font-bold uppercase tracking-[3px] text-[#83BCE9]">
+        Discover · Connect · Create
+      </span>
+
+      <h2 class="mt-4 max-w-[280px] text-[25px] font-semibold leading-tight tracking-[-0.04em] text-ink md:text-[30px]">
+        {{ galleryTitle }}
+      </h2>
+
+      <a routerLink="/register"
+         class="btn btn-accent mt-6 rounded-full px-7">
+        Explore all projects
+        <i class="fa-solid fa-arrow-right ml-2"></i>
+      </a>
+
+    </div>
+
+  </div>
+
+
+  <!-- Small decorative details -->
+  <span class="gallery-sparkle sparkle-one">✳</span>
+  <span class="gallery-sparkle sparkle-two">✦</span>
+  <span class="gallery-sparkle sparkle-three">✳</span>
+
+</section>
+
+
+
+
+>>>>>>> c94b9cd9d45329ab4aaf178d30e42451a6185b2b
 <!-- ============ COMPARE ============ -->
 
 <section class="py-24 md:py-32">
@@ -828,8 +958,13 @@
         </div>
 
         <p class="mt-8 font-oswald text-[60px] font-medium leading-none tracking-[-0.04em] text-ink">
+<<<<<<< HEAD
           200
           <span class="text-xl font-normal text-body">/ month</span>
+=======
+          20%
+          <span class="text-xl font-normal text-body">/ project</span>
+>>>>>>> c94b9cd9d45329ab4aaf178d30e42451a6185b2b
         </p>
 
         <p class="mt-6 max-w-[350px] leading-7 text-body">
