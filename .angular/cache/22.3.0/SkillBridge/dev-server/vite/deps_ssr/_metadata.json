@@ -2,7 +2,7 @@
   "hash": "53641782",
   "configHash": "0d3c2d99",
   "lockfileHash": "df4b2331",
-  "browserHash": "be82171f",
+  "browserHash": "d4d21f04",
   "optimized": {
     "@angular/common": {
       "src": "../../../../../../../node_modules/@angular/common/fesm2022/common.mjs",
