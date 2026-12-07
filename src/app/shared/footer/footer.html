@@ -1,19 +1,67 @@
 <!-- CTA block -->
-<section class="pt-[80px] md:pt-[120px]">
+
+
+<!-- MODERN CTA SECTION -->
+<section class="relative overflow-hidden px-4 pb-24 pt-24 md:pb-32 md:pt-32">
+
   <div class="container-x">
-    <div class="bg-accent-gradient rounded-2xl p-8 text-center md:p-14">
-      <p class="pre-title">Your next opportunity</p>
-      <h2 class="h2 mx-auto mt-4 max-w-[640px]">Let's collaborate!</h2>
-      <p class="mx-auto mt-4 max-w-[520px] text-[18px] font-medium leading-[1.4] text-ink/70">
-        Connect student talent with real business opportunities.
-      </p>
-      <div class="mt-8 flex flex-wrap items-center justify-center gap-5">
-        <a routerLink="/register" class="btn btn-dark">Join SkillBridge</a>
-        <a routerLink="/services" class="text-[15px] font-medium text-ink underline underline-offset-4">Explore SkillBridge</a>
+    <div class="cta-modern relative overflow-hidden rounded-[2rem]">
+
+      <!-- Background decoration -->
+      <div class="pointer-events-none absolute -right-20 -top-32 h-80 w-80 rounded-full bg-[#83BCE9]/20 blur-[90px]"></div>
+      <div class="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-[#F6D879]/30 blur-[90px]"></div>
+
+      <!-- Decorative circles -->
+      <div class="pointer-events-none absolute right-[12%] top-[15%] hidden h-24 w-24 rounded-full border border-[#2E5E97]/15 md:block"></div>
+      <div class="pointer-events-none absolute bottom-[18%] left-[10%] hidden h-12 w-12 rounded-full border border-[#2E5E97]/20 md:block"></div>
+
+      <div class="relative z-10 mx-auto max-w-3xl px-6 py-16 text-center md:px-12 md:py-24">
+
+       
+
+        <!-- Heading -->
+        <h2 class="text-4xl font-semibold leading-[1.08] tracking-[-0.045em] text-[#172B3A] md:text-6xl">
+          Great things happen
+          <span class="block mt-2 font-serif italic font-normal text-[#2E5E97]">
+            when we connect.
+          </span>
+        </h2>
+
+        <!-- Description -->
+        <p class="mx-auto mt-7 max-w-xl text-base leading-relaxed text-[#172B3A]/65 md:text-lg">
+          Your talent deserves the right opportunity. Let's build meaningful
+          connections and turn creative ideas into real possibilities.
+        </p>
+
+        <!-- Buttons -->
+        <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+
+          <a routerLink="/register"
+             class="group inline-flex items-center gap-4 rounded-full bg-[#172B3A] px-8 py-4 text-sm font-semibold text-white shadow-lg shadow-[#172B3A]/15 transition-all duration-300 hover:-translate-y-1 hover:bg-[#2E5E97]">
+            Join SkillBridge
+            <span class="transition-transform duration-300 group-hover:translate-x-1">↗</span>
+          </a>
+
+          <a routerLink="/services"
+             class="group inline-flex items-center gap-3 rounded-full border border-[#172B3A]/15 bg-white/50 px-8 py-4 text-sm font-semibold text-[#172B3A] transition-all duration-300 hover:-translate-y-1 hover:border-[#2E5E97] hover:text-[#2E5E97]">
+            Explore our platform
+            <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+          </a>
+
+        </div>
+
+        <!-- Bottom detail -->
+        <div class="mt-14 flex items-center justify-center gap-3 text-xs font-medium tracking-wide text-[#172B3A]/45">
+          <span class="h-px w-8 bg-[#172B3A]/20"></span>
+          DISCOVER · CONNECT · CREATE
+          <span class="h-px w-8 bg-[#172B3A]/20"></span>
+        </div>
+
       </div>
     </div>
   </div>
 </section>
+
 
 <!-- Footer -->
 <footer class="mt-[80px] rounded-t-3xl bg-ink text-white">

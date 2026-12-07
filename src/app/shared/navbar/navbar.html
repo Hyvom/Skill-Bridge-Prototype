@@ -39,7 +39,7 @@
     <!-- LOGO -->
     <a
       routerLink="/"
-      class="flex items-center gap-2 text-[22px] font-medium tracking-[-0.03em] text-ink"
+      class="flex items-center gap-2 text-[13px] font-medium tracking-[-0.03em] text-ink"
       (click)="close()"
     >
       <span class="grid h-8 w-8 place-items-center rounded-lg bg-accent">
@@ -57,9 +57,9 @@
         <li>
           <a
             [routerLink]="l.path"
-            routerLinkActive="text-accent"
+            routerLinkActive="!text-[#2E5E97] !font-bold"
             [routerLinkActiveOptions]="{ exact: true }"
-            class="text-[15px] font-medium text-body transition hover:text-ink"
+            class="text-[13px] font-medium text-body transition-all duration-300 hover:text-[#2E5E97]"
           >
             {{ l.label }}
           </a>
@@ -69,10 +69,10 @@
 
     <!-- DESKTOP BUTTONS -->
     <div class="hidden items-center gap-3 md:flex">
-      <a routerLink="/login" class="text-[15px] font-medium text-ink">
+      <a routerLink="/login" class="text-[13px] font-medium text-ink">
         Log in
       </a>
-      <a routerLink="/register" class="btn btn-accent !py-2">
+      <a routerLink="/register" class="text-[13px] btn btn-accent !py-2">
         Register
       </a>
     </div>
@@ -103,12 +103,14 @@
         @for (l of links; track l.path) {
           <li>
             <a
-              [routerLink]="l.path"
-              (click)="close()"
-              class="block rounded-lg px-3 py-3 text-[17px] font-medium text-ink hover:bg-ivory"
-            >
-              {{ l.label }}
-            </a>
+  [routerLink]="l.path"
+  routerLinkActive="!text-[#2E5E97] !font-bold bg-[#2E5E97]/10"
+  [routerLinkActiveOptions]="{ exact: true }"
+  (click)="close()"
+  class="block rounded-lg px-3 py-3 text-[17px] font-medium text-ink transition-all duration-300 hover:bg-ivory"
+>
+  {{ l.label }}
+</a>
           </li>
         }
       </ul>
